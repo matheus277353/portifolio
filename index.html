@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matheus Oliveira da Silva | Ciência da Computação</title>
+  <meta name="description" content="Portfólio de Matheus Oliveira da Silva, estudante de Ciência da Computação. Projetos em C++, Python, algoritmos e desenvolvimento web." />
+  <meta name="keywords" content="Matheus Oliveira, Ciência da Computação, portfólio, programação, C++, Python, algoritmos" />
+  <meta name="author" content="Matheus Oliveira da Silva" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Matheus Oliveira da Silva | CS Portfolio" />
+  <meta property="og:description" content="Estudante de Ciência da Computação apaixonado por algoritmos e desenvolvimento de software." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://matheus277353.github.io/portfolio-website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ======================== LOADER ======================== -->
+  <div id="loader" class="loader">
+    <div class="loader__inner">
+      <span class="loader__bracket">&lt;</span>
+      <span class="loader__name" id="loader-text">Matheus</span>
+      <span class="loader__bracket">/&gt;</span>
+    </div>
+  </div>
+
+  <!-- ======================== CURSOR ======================== -->
+  <div id="cursor-dot" class="cursor-dot"></div>
+  <div id="cursor-ring" class="cursor-ring"></div>
+
+  <!-- ======================== NAVBAR ======================== -->
+  <nav id="navbar" class="navbar">
+    <div class="navbar__brand">
+      <span class="navbar__bracket">&lt;</span>
+      <span class="navbar__initial">M</span>
+      <span class="navbar__bracket">/&gt;</span>
+    </div>
+    <ul class="navbar__links" id="nav-links">
+      <li><a href="#about" id="nav-about" class="nav-link">Sobre</a></li>
+      <li><a href="#skills" id="nav-skills" class="nav-link">Habilidades</a></li>
+      <li><a href="#projects" id="nav-projects" class="nav-link">Projetos</a></li>
+      <li><a href="#contact" id="nav-contact" class="nav-link">Contato</a></li>
+    </ul>
+    <a id="nav-github" href="https://github.com/matheus277353" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      GitHub
+    </a>
+    <button id="nav-toggle" class="navbar__toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ======================== HERO ======================== -->
+  <section id="hero" class="hero">
+    <div class="hero__bg">
+      <canvas id="hero-canvas"></canvas>
+      <div class="hero__glow hero__glow--1"></div>
+      <div class="hero__glow hero__glow--2"></div>
+      <div class="hero__glow hero__glow--3"></div>
+    </div>
+    <div class="hero__content">
+      <div class="hero__badge" data-aos="fade-down">
+        <span class="hero__badge-dot"></span>
+        Disponível para estágio
+      </div>
+      <h1 class="hero__title" data-aos="fade-up">
+        <span class="hero__greeting">Olá, eu sou</span>
+        <span class="hero__name gradient-text">Matheus Oliveira</span>
+        <span class="hero__role"><span id="typed-text"></span><span class="cursor-blink">|</span></span>
+      </h1>
+      <p class="hero__description" data-aos="fade-up" data-aos-delay="100">
+        Estudante de <strong>Ciência da Computação</strong> apaixonado por algoritmos, 
+        estruturas de dados e desenvolvimento de software. Construindo soluções elegantes 
+        para problemas complexos.
+      </p>
+      <div class="hero__cta" data-aos="fade-up" data-aos-delay="200">
+        <a id="hero-projects-btn" href="#projects" class="btn btn--primary btn--lg">
+          Ver Projetos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a id="hero-contact-btn" href="#contact" class="btn btn--ghost btn--lg">Fale Comigo</a>
+      </div>
+      <div class="hero__scroll-hint" data-aos="fade-up" data-aos-delay="400">
+        <div class="scroll-indicator">
+          <div class="scroll-indicator__wheel"></div>
+        </div>
+        <span>Role para baixo</span>
+      </div>
+    </div>
+    <div class="hero__code-block" data-aos="fade-left">
+      <div class="code-window">
+        <div class="code-window__header">
+          <span class="code-window__dot dot--red"></span>
+          <span class="code-window__dot dot--yellow"></span>
+          <span class="code-window__dot dot--green"></span>
+          <span class="code-window__title">matheus.cpp</span>
+        </div>
+        <div class="code-window__body">
+          <pre><code><span class="code-keyword">#include</span> <span class="code-string">&lt;iostream&gt;</span>
+<span class="code-keyword">#include</span> <span class="code-string">&lt;string&gt;</span>
+<span class="code-keyword">#include</span> <span class="code-string">&lt;vector&gt;</span>
+
+<span class="code-keyword">class</span> <span class="code-class">Developer</span> {
+<span class="code-keyword">public</span>:
+  std::string name = <span class="code-string">"Matheus Oliveira"</span>;
+  std::string role = <span class="code-string">"CS Student"</span>;
+  std::string university = <span class="code-string">"Ciência da Computação"</span>;
+  
+  std::vector&lt;std::string&gt; skills = {
+    <span class="code-string">"C++"</span>, <span class="code-string">"Python"</span>, <span class="code-string">"SQL"</span>,
+    <span class="code-string">"Algoritmos"</span>, <span class="code-string">"Estruturas de Dados"</span>
+  };
+
+  <span class="code-keyword">void</span> <span class="code-func">greet</span>() {
+    std::cout &lt;&lt; <span class="code-string">"Vamos construir algo incrível!"</span>;
+  }
+};
+
+<span class="code-keyword">int</span> <span class="code-func">main</span>() {
+  Developer matheus;
+  matheus.greet();
+  <span class="code-keyword">return</span> <span class="code-number">0</span>;
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== ABOUT ======================== -->
+  <section id="about" class="section about">
+    <div class="container">
+      <div class="section__header" data-aos="fade-up">
+        <span class="section__label">01 // Sobre mim</span>
+        <h2 class="section__title">Quem sou eu?</h2>
+      </div>
+      <div class="about__grid">
+        <div class="about__text" data-aos="fade-right">
+          <p>
+            Sou estudante de <strong>Ciência da Computação</strong> com forte interesse em algoritmos, 
+            estruturas de dados e desenvolvimento de software. Acredito que código bem escrito 
+            é uma forma de arte — elegante, eficiente e legível.
+          </p>
+          <p>
+            Tenho experiência com <strong>C++ e Python</strong>, e estou sempre explorando 
+            novas tecnologias. Gosto de resolver problemas do zero, entendendo a teoria 
+            por trás de cada solução.
+          </p>
+          <p>
+            Quando não estou codando, estou estudando matemática, teoria da computação 
+            ou contribuindo com projetos open source.
+          </p>
+          <div class="about__stats">
+            <div class="stat-card" id="stat-projects">
+              <span class="stat-card__number">4+</span>
+              <span class="stat-card__label">Projetos</span>
+            </div>
+            <div class="stat-card" id="stat-languages">
+              <span class="stat-card__number">3+</span>
+              <span class="stat-card__label">Linguagens</span>
+            </div>
+            <div class="stat-card" id="stat-commits">
+              <span class="stat-card__number">∞</span>
+              <span class="stat-card__label">Curiosidade</span>
+            </div>
+          </div>
+        </div>
+        <div class="about__visual" data-aos="fade-left">
+          <div class="about__card">
+            <div class="about__avatar">
+              <div class="about__avatar-ring"></div>
+              <div class="about__avatar-inner">
+                <span class="about__avatar-initials">MO</span>
+              </div>
+            </div>
+            <div class="about__info-list">
+              <div class="about__info-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span>Ciência da Computação</span>
+              </div>
+              <div class="about__info-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Brasil 🇧🇷</span>
+              </div>
+              <div class="about__info-item">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                <a href="https://github.com/matheus277353" target="_blank" rel="noopener noreferrer">github.com/matheus277353</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== SKILLS ======================== -->
+  <section id="skills" class="section skills">
+    <div class="container">
+      <div class="section__header" data-aos="fade-up">
+        <span class="section__label">02 // Habilidades</span>
+        <h2 class="section__title">O que eu sei fazer</h2>
+      </div>
+      <div class="skills__grid">
+
+        <div class="skill-category" data-aos="fade-up" data-aos-delay="0">
+          <div class="skill-category__icon">💻</div>
+          <h3 class="skill-category__title">Linguagens</h3>
+          <div class="skill-bars">
+            <div class="skill-bar" id="skill-cpp">
+              <div class="skill-bar__info"><span>C / C++</span><span>80%</span></div>
+              <div class="skill-bar__track"><div class="skill-bar__fill" style="--target: 80%"></div></div>
+            </div>
+            <div class="skill-bar" id="skill-python">
+              <div class="skill-bar__info"><span>Python</span><span>75%</span></div>
+              <div class="skill-bar__track"><div class="skill-bar__fill" style="--target: 75%"></div></div>
+            </div>
+            <div class="skill-bar" id="skill-sql">
+              <div class="skill-bar__info"><span>SQL</span><span>70%</span></div>
+              <div class="skill-bar__track"><div class="skill-bar__fill" style="--target: 70%"></div></div>
+            </div>
+            <div class="skill-bar" id="skill-js">
+              <div class="skill-bar__info"><span>JavaScript</span><span>60%</span></div>
+              <div class="skill-bar__track"><div class="skill-bar__fill" style="--target: 60%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category" data-aos="fade-up" data-aos-delay="100">
+          <div class="skill-category__icon">🧠</div>
+          <h3 class="skill-category__title">CS Core</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Algoritmos</span>
+            <span class="skill-tag">Estruturas de Dados</span>
+            <span class="skill-tag">Complexidade (Big-O)</span>
+            <span class="skill-tag">POO</span>
+            <span class="skill-tag">Recursão</span>
+            <span class="skill-tag">Grafos</span>
+            <span class="skill-tag">Sorting</span>
+            <span class="skill-tag">Busca Binária</span>
+          </div>
+        </div>
+
+        <div class="skill-category" data-aos="fade-up" data-aos-delay="200">
+          <div class="skill-category__icon">🛠️</div>
+          <h3 class="skill-category__title">Ferramentas</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Git & GitHub</span>
+            <span class="skill-tag">CMake</span>
+            <span class="skill-tag">SQLite</span>
+            <span class="skill-tag">FastAPI</span>
+            <span class="skill-tag">Linux Terminal</span>
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">GDB Debugger</span>
+            <span class="skill-tag">Valgrind</span>
+          </div>
+        </div>
+
+        <div class="skill-category" data-aos="fade-up" data-aos-delay="300">
+          <div class="skill-category__icon">📐</div>
+          <h3 class="skill-category__title">Fundamentos</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Cálculo</span>
+            <span class="skill-tag">Álgebra Linear</span>
+            <span class="skill-tag">Matemática Discreta</span>
+            <span class="skill-tag">Teoria da Computação</span>
+            <span class="skill-tag">Sistemas Operacionais</span>
+            <span class="skill-tag">Redes</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== PROJECTS ======================== -->
+  <section id="projects" class="section projects">
+    <div class="container">
+      <div class="section__header" data-aos="fade-up">
+        <span class="section__label">03 // Projetos</span>
+        <h2 class="section__title">O que eu construí</h2>
+      </div>
+
+      <div class="projects__grid">
+
+        <!-- Project 1: Data Structures Visualizer -->
+        <div class="project-card project-card--featured" data-aos="fade-up" data-aos-delay="0" id="project-dsa">
+          <div class="project-card__glow"></div>
+          <div class="project-card__header">
+            <div class="project-card__icon">📊</div>
+            <div class="project-card__links">
+              <a href="https://github.com/matheus277353/portifolio/tree/main/data-structures-visualizer" target="_blank" rel="noopener noreferrer" id="link-dsa-github" class="icon-btn" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              </a>
+              <a href="./data-structures-visualizer/" target="_blank" rel="noopener noreferrer" id="link-dsa-live" class="icon-btn" aria-label="Live Demo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-card__title">Data Structures &amp; Algorithms Visualizer</h3>
+          <p class="project-card__desc">
+            Visualizador interativo de algoritmos de ordenação e estruturas de dados. 
+            Veja Bubble Sort, Merge Sort, Quick Sort e mais em ação com animações em tempo real.
+          </p>
+          <div class="project-card__tags">
+            <span class="tag tag--html">HTML</span>
+            <span class="tag tag--css">CSS</span>
+            <span class="tag tag--js">JavaScript</span>
+            <span class="tag tag--algo">Algoritmos</span>
+          </div>
+          <div class="project-card__footer">
+            <span class="project-card__highlight">⭐ Projeto em destaque</span>
+          </div>
+        </div>
+
+        <!-- Project 2: Snake Game -->
+        <div class="project-card" data-aos="fade-up" data-aos-delay="100" id="project-snake">
+          <div class="project-card__glow"></div>
+          <div class="project-card__header">
+            <div class="project-card__icon">🐍</div>
+            <div class="project-card__links">
+              <a href="https://github.com/matheus277353/portifolio/tree/main/snake-game-cpp" target="_blank" rel="noopener noreferrer" id="link-snake-github" class="icon-btn" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-card__title">Snake Game em C++</h3>
+          <p class="project-card__desc">
+            O clássico Snake Game implementado do zero em C++17 com design orientado a objetos. 
+            Classes Snake, Food, Board e Game com sistema de highscore persistente.
+          </p>
+          <div class="project-card__tags">
+            <span class="tag tag--cpp">C++17</span>
+            <span class="tag tag--oop">POO</span>
+            <span class="tag tag--algo">Game Dev</span>
+          </div>
+        </div>
+
+        <!-- Project 3: Task Manager API -->
+        <div class="project-card" data-aos="fade-up" data-aos-delay="200" id="project-api">
+          <div class="project-card__glow"></div>
+          <div class="project-card__header">
+            <div class="project-card__icon">✅</div>
+            <div class="project-card__links">
+              <a href="https://github.com/matheus277353/portifolio/tree/main/task-manager-api" target="_blank" rel="noopener noreferrer" id="link-api-github" class="icon-btn" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-card__title">Task Manager API</h3>
+          <p class="project-card__desc">
+            API REST completa para gerenciamento de tarefas com autenticação JWT, 
+            banco de dados SQLite e frontend interativo. Documentação automática com Swagger.
+          </p>
+          <div class="project-card__tags">
+            <span class="tag tag--python">Python</span>
+            <span class="tag tag--api">FastAPI</span>
+            <span class="tag tag--sql">SQLite</span>
+            <span class="tag tag--jwt">JWT</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== CONTACT ======================== -->
+  <section id="contact" class="section contact">
+    <div class="container">
+      <div class="section__header" data-aos="fade-up">
+        <span class="section__label">04 // Contato</span>
+        <h2 class="section__title">Vamos conversar?</h2>
+      </div>
+      <div class="contact__grid">
+        <div class="contact__text" data-aos="fade-right">
+          <p>
+            Estou sempre aberto a novas oportunidades, colaborações e projetos interessantes.
+            Se você tem uma proposta de estágio, um projeto open source ou só quer bater um papo 
+            sobre tecnologia — me manda uma mensagem!
+          </p>
+          <div class="contact__links">
+            <a id="contact-github-link" href="https://github.com/matheus277353" target="_blank" rel="noopener noreferrer" class="contact-link">
+              <div class="contact-link__icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              </div>
+              <div>
+                <span class="contact-link__label">GitHub</span>
+                <span class="contact-link__value">github.com/matheus277353</span>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="contact__form-wrap" data-aos="fade-left">
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-group" id="form-group-name">
+              <label for="form-name" class="form-label">Nome</label>
+              <input type="text" id="form-name" name="name" class="form-input" placeholder="Seu nome" autocomplete="name" required />
+            </div>
+            <div class="form-group" id="form-group-email">
+              <label for="form-email" class="form-label">E-mail</label>
+              <input type="email" id="form-email" name="email" class="form-input" placeholder="seu@email.com" autocomplete="email" required />
+            </div>
+            <div class="form-group" id="form-group-message">
+              <label for="form-message" class="form-label">Mensagem</label>
+              <textarea id="form-message" name="message" class="form-input form-textarea" placeholder="Sua mensagem aqui..." rows="5" required></textarea>
+            </div>
+            <button type="submit" id="form-submit" class="btn btn--primary btn--full">
+              <span id="form-submit-text">Enviar Mensagem</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+            <p id="form-success" class="form-success" hidden>✅ Mensagem enviada! Em breve entrarei em contato.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="footer__bracket">&lt;</span>
+          <span>Matheus Oliveira</span>
+          <span class="footer__bracket">/&gt;</span>
+        </div>
+        <p class="footer__copy">
+          © 2025 Matheus Oliveira da Silva. Feito com ❤️ e muito café ☕
+        </p>
+        <div class="footer__links">
+          <a id="footer-github" href="https://github.com/matheus277353" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/particles.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

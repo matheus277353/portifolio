@@ -1,0 +1,46 @@
+# ---- Build directories --------------------------------------
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile.cmake
+
+# ---- Compiled output ----------------------------------------
+*.exe
+*.out
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+snake
+SnakeGame
+
+# ---- IDE / editor files -------------------------------------
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.sdf
+*.opensdf
+*.ipch
+
+# ---- OS files -----------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Misc ---------------------------------------------------
+*.log
+*.bak
+*~
+\#*\#
+
+# ---- High score (optional: keep in repo or ignore) ----------
+# highscore.txt

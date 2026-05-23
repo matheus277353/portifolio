@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Structures & Algorithms Visualizer</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- App Container -->
+  <div class="app">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <span class="brand-bracket">&lt;</span>
+        <span class="brand-text">DSA.visualize</span>
+        <span class="brand-bracket">/&gt;</span>
+      </div>
+      
+      <nav class="sidebar__nav">
+        <div class="nav-section">
+          <span class="nav-section__title">Algoritmos</span>
+          <button class="nav-btn active" data-tab="sorting">
+            <span class="nav-btn__icon">📊</span> Ordenação
+          </button>
+        </div>
+        <div class="nav-section">
+          <span class="nav-section__title">Estruturas de Dados</span>
+          <button class="nav-btn" data-tab="stack">
+            <span class="nav-btn__icon">🥞</span> Pilha (Stack)
+          </button>
+          <button class="nav-btn" data-tab="queue">
+            <span class="nav-btn__icon">🧍‍♂️</span> Fila (Queue)
+          </button>
+          <button class="nav-btn" data-tab="bst">
+            <span class="nav-btn__icon">🌳</span> Árvore BST
+          </button>
+        </div>
+      </nav>
+      
+      <div class="sidebar__footer">
+        <span>Matheus Oliveira da Silva</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Controls Bar -->
+      <header class="controls-bar">
+        <!-- Sorting Controls -->
+        <div class="control-group active-controls" id="sorting-controls">
+          <div class="select-wrapper">
+            <select id="algo-select" class="custom-select">
+              <option value="bubble">Bubble Sort</option>
+              <option value="selection">Selection Sort</option>
+              <option value="insertion">Insertion Sort</option>
+              <option value="merge">Merge Sort</option>
+              <option value="quick">Quick Sort</option>
+            </select>
+          </div>
+          <button id="btn-generate" class="btn btn--secondary">Gerar Array</button>
+          <button id="btn-sort" class="btn btn--primary">Ordenar</button>
+        </div>
+
+        <!-- Stack Controls -->
+        <div class="control-group" id="stack-controls" style="display: none;">
+          <input type="number" id="stack-input" class="custom-input" placeholder="Valor (0-99)">
+          <button id="btn-stack-push" class="btn btn--primary">Push</button>
+          <button id="btn-stack-pop" class="btn btn--secondary">Pop</button>
+          <button id="btn-stack-clear" class="btn btn--ghost">Limpar</button>
+        </div>
+
+        <!-- Queue Controls -->
+        <div class="control-group" id="queue-controls" style="display: none;">
+          <input type="number" id="queue-input" class="custom-input" placeholder="Valor (0-99)">
+          <button id="btn-queue-enqueue" class="btn btn--primary">Enqueue</button>
+          <button id="btn-queue-dequeue" class="btn btn--secondary">Dequeue</button>
+          <button id="btn-queue-clear" class="btn btn--ghost">Limpar</button>
+        </div>
+
+        <!-- BST Controls -->
+        <div class="control-group" id="bst-controls" style="display: none;">
+          <input type="number" id="bst-input" class="custom-input" placeholder="Valor (0-99)">
+          <button id="btn-bst-insert" class="btn btn--primary">Inserir</button>
+          <button id="btn-bst-search" class="btn btn--secondary">Buscar</button>
+          <button id="btn-bst-clear" class="btn btn--ghost">Limpar</button>
+        </div>
+
+        <!-- Global Speed Slider -->
+        <div class="speed-control">
+          <label for="speed-slider" class="speed-label">Velocidade:</label>
+          <input type="range" id="speed-slider" min="5" max="1000" value="300" step="5">
+          <span id="speed-display" class="speed-val">300ms</span>
+        </div>
+      </header>
+
+      <!-- Viewport (Visual Container) -->
+      <section class="visualization-pane">
+        <!-- Render element dynamic content here -->
+        <div id="visualizer-container" class="visualizer-container">
+          <!-- Sorting bars or structure blocks populated dynamically -->
+        </div>
+      </section>
+
+      <!-- Info Pane (Complexities / Logs) -->
+      <footer class="info-pane">
+        <div class="info-pane__card card--details">
+          <h3 class="card-title">Detalhes do Algoritmo</h3>
+          <div id="algo-details" class="card-body">
+            <!-- Dynamic info text based on selected sorting -->
+            <p>Selecione um algoritmo para ver as informações de complexidade.</p>
+          </div>
+        </div>
+        
+        <div class="info-pane__card card--code">
+          <h3 class="card-title">Propriedades Técnicas</h3>
+          <table class="complexity-table">
+            <thead>
+              <tr>
+                <th>Caso</th>
+                <th>Complexidade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Melhor Caso</td>
+                <td id="comp-best" class="mono">-</td>
+              </tr>
+              <tr>
+                <td>Caso Médio</td>
+                <td id="comp-avg" class="mono">-</td>
+              </tr>
+              <tr>
+                <td>Pior Caso</td>
+                <td id="comp-worst" class="mono">-</td>
+              </tr>
+              <tr>
+                <td>Espaço Auxiliar</td>
+                <td id="comp-space" class="mono">-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/sorting.js"></script>
+  <script src="js/datastructures.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
